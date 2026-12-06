@@ -68,7 +68,11 @@ jobs:
           set +e
           python3 scripts/extract_entities.py "maps/rp_rishi_moon_union_v2.bsp" \
             > analysis/entities_extract.md 2>&1
+          python3 scripts/find_props.py "maps/rp_rishi_moon_union_v2.bsp" \
+            > analysis/props_found.md 2>&1
           head -220 analysis/entities_extract.md
+          echo "===== PROPS ====="
+          head -260 analysis/props_found.md
 
       - name: Commit analysis report back to branch
         run: |
