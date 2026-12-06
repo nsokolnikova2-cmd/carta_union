@@ -1,4 +1,5 @@
 -- =============================================================================
+-- NOTE: retargeting to V5; re-extracting from current Drive file to compare with v2.
 --  RP Rishi Moon Union - Enhancements  ::  shared configuration
 --  All coordinates below are REAL, extracted from rp_rishi_moon_union_v2.bsp.
 --  GMod Vector(x, y, z) maps 1:1 to the BSP "x y z" origin.
