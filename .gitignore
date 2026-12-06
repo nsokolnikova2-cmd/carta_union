@@ -1,0 +1,4 @@
+# Large binary map artifacts (do not commit; fetched at analysis time)
+maps/
+__pycache__/
+*.pyc

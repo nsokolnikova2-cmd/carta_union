@@ -176,7 +176,9 @@ def main(path):
     # ---- PAKFILE (embedded assets) ----
     pak = lump(40)
     if pak:
-        names = re.findall(rb'[ -~]{2,200}\.(?:vmt|vtf|mdl|phy|wav|pcf|txt|lst|nav|vtx|vvd|rag|ani|smd|vvd)', pak)
+        scan = pak[:100 * 1024 * 1024]  # cap scan to first 100 MB for speed
+
+        names = re.findall(rb'[ -~]{2,200}\.(?:vmt|vtf|mdl|phy|wav|pcf|txt|lst|nav|vtx|vvd|rag|ani|smd|vvd)', scan)
         seen = []
         for n in names:
             s = n.decode("utf-8", "replace")

@@ -12,7 +12,7 @@ permissions:
 jobs:
   analyze:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,24 +22,33 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Download BSP from Google Drive
+      - name: Download BSP (handle Google Drive virus-scan warning)
         env:
           BSP_ID: "1mhbr9l_dOL7zLTwsDf2XSqKCxpew1Jne"
         run: |
-          pip install --no-cache-dir gdown
-          mkdir -p maps
           set +e
-          echo "=== gdown attempt ==="
-          gdown --id "$BSP_ID" -O "maps/rp_rishi_moon_union_v2.bsp"
-          echo "gdown_exit=$?"
-          echo "=== fallback: direct uc download ==="
-          if [ ! -s "maps/rp_rishi_moon_union_v2.bsp" ]; then
-            curl -L -o "maps/rp_rishi_moon_union_v2.bsp" \
-              "https://drive.google.com/uc?export=download&id=$BSP_ID" || true
+          mkdir -p maps
+          pip install --no-cache-dir gdown >/dev/null 2>&1
+          echo "=== attempt 1: gdown ==="
+          gdown --id "$BSP_ID" -O "maps/rp_rishi_moon_union_v2.bsp" || true
+          MAGIC=$(head -c4 "maps/rp_rishi_moon_union_v2.bsp" 2>/dev/null)
+          echo "magic after gdown: '$MAGIC'"
+          if [ "$MAGIC" != "VBSP" ]; then
+            echo "=== attempt 2: virus-scan confirm flow ==="
+            rm -f "maps/rp_rishi_moon_union_v2.bsp"
+            WARN=$(curl -sL -c /tmp/cj.txt "https://drive.google.com/uc?export=download&id=$BSP_ID")
+            echo "$WARN" > /tmp/warn.html
+            CONFIRM=$(echo "$WARN" | grep -oP 'name="confirm" value="\K[^"]+' | head -1)
+            UUID=$(echo "$WARN" | grep -oP 'name="uuid" value="\K[^"]+' | head -1)
+            echo "confirm='$CONFIRM' uuid='$UUID'"
+            curl -sL -b /tmp/cj.txt -C - \
+              "https://drive.usercontent.google.com/download?id=$BSP_ID&export=download&confirm=$CONFIRM&uuid=$UUID" \
+              -o "maps/rp_rishi_moon_union_v2.bsp"
           fi
           echo "=== result ==="
-          ls -la maps || true
-          file "maps/rp_rishi_moon_union_v2.bsp" || true
+          ls -la maps
+          echo "final magic: '$(head -c4 maps/rp_rishi_moon_union_v2.bsp 2>/dev/null)'"
+          du -h maps/rp_rishi_moon_union_v2.bsp 2>/dev/null || true
 
       - name: Analyze BSP
         run: |
@@ -58,7 +67,7 @@ jobs:
         run: |
           git config user.email "agent@arena.ai"
           git config user.name "Arena Agent"
-          git add -A
+          git add analysis/
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
