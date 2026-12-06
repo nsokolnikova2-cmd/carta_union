@@ -1,0 +1,65 @@
+name: Fetch BSP map from Google Drive
+
+on:
+  push:
+    branches:
+      - "arena/7bc26c38-carta_union"
+  pull_request:
+    branches:
+      - "main"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  fetch-and-analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install downloader
+        run: pip install --no-cache-dir gdown
+
+      - name: Download BSP from Drive
+        env:
+          BSP_ID: "1mhbr9l_dOL7zLTwsDf2XSqKCxpew1Jne"
+        run: |
+          mkdir -p maps
+          echo "Attempting download via gdown..."
+          gdown --id "$BSP_ID" -O "maps/rp_rishi_moon_union_v2.bsp" || true
+          ls -la maps || true
+
+      - name: Verify download
+        id: verify
+        run: |
+          F="maps/rp_rishi_moon_union_v2.bsp"
+          if [ ! -s "$F" ]; then
+            echo "ERROR: file missing or empty"; exit 1
+          fi
+          echo "size=$(stat -c%s "$F")" >> "$GITHUB_OUTPUT"
+          echo "magic=$(head -c4 "$F")" >> "$GITHUB_OUTPUT"
+          file "$F" || true
+
+      - name: Analyze BSP (header + entities + pakfile)
+        run: |
+          python3 scripts/analyze_bsp.py "maps/rp_rishi_moon_union_v2.bsp" \
+            | tee analysis_report.txt
+
+      - name: Upload analysis artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsp-analysis
+          path: |
+            maps/rp_rishi_moon_union_v2.bsp
+            analysis_report.txt
+          if-no-files-found: warn
+          retention-days: 30
