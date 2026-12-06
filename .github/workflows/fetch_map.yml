@@ -63,6 +63,13 @@ jobs:
           } > analysis/rp_rishi_moon_union_v2.report.md 2>&1
           cat analysis/rp_rishi_moon_union_v2.report.md
 
+      - name: Extract entity landmarks
+        run: |
+          set +e
+          python3 scripts/extract_entities.py "maps/rp_rishi_moon_union_v2.bsp" \
+            > analysis/entities_extract.md 2>&1
+          head -220 analysis/entities_extract.md
+
       - name: Commit analysis report back to branch
         run: |
           git config user.email "agent@arena.ai"
