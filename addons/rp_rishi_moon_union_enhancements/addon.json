@@ -1,0 +1,7 @@
+{
+  "name": "RP Rishi Moon Union - Map Enhancements",
+  "version": "0.1.0",
+  "description": "Server-side enhancements for rp_rishi_moon_union_v2: auto-targeting AA, functional cranes, indoor/exclusion-aware snowfall, a flying frigate, and shields with generators on the Acclamator and outposts.",
+  "author": "Arena agent",
+  "ignore": ["*.md"]
+}
