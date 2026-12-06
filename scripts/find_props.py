@@ -74,6 +74,27 @@ def main(path):
     for m in sorted(mv)[:400]:
         w(f"  {m}")
 
+    broad = ["cran", "kran", "gan", "hois", "magn", "derri", "fork",
+             "lift", "grab", "claw", "pend", "jib", "girder", "rig",
+             "derrick", "arm", "hook", "tow", "crane"]
+    w("\n## Broad crane/hoist-like models (any substring)")
+    bm = set()
+    for e in ents:
+        m = e.get("model", "").lower()
+        if m and any(b in m for b in broad):
+            bm.add(e.get("model", ""))
+    for m in sorted(bm):
+        w(f"  {m}")
+
+    w("\n## ALL unique model paths (sorted)")
+    allm = set()
+    for e in ents:
+        m = e.get("model", "")
+        if m:
+            allm.add(m)
+    for m in sorted(allm):
+        w(f"  {m}")
+
     print("\n".join(out))
     return 0
 
