@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""Minimal Source-engine BSP analyzer.
+"""Source-engine BSP analyzer (minimal, dependency-free).
 
-Parses the BSP header, lists lumps (with sizes), extracts the entity
-lump (LUMP_ENTITIES = 0) and tallies entity classnames, and lists a few
-embedded files from the PAKFILE lump when feasible.
+Parses the BSP header and lumps, then reports:
+  * magic / version
+  * per-lump sizes (top 20)
+  * world bounds (from MODELS lump, model 0 = worldspawn)
+  * counts: faces, brushes, materials (texdata strings), vertices
+  * entity lump: block count, distinct classnames (top N), worldspawn hints
+  * PAKFILE lump: sample of embedded asset paths
 
-Works on little-endian Source BSP files ("VBSP" magic). For other BSP
-flavours it reports what it can and bails gracefully.
+Source BSP layout is assumed (little-endian, "VBSP" magic, 64 lumps,
+lump_t = ofs(int32) + len(int32) + ver(int32) + fourCC(4 bytes)).
 """
 import struct
-import sys
 import re
+import sys
 from collections import Counter
 
-# Source engine lump indices (bspfile.h)
 LUMP_NAMES = {
     0: "ENTITIES", 1: "PLANES", 2: "TEXDATA", 3: "VERTEXES", 4: "VISIBILITY",
     5: "NODES", 6: "TEXINFO", 7: "FACES", 8: "LIGHTING", 9: "OCCLUSION",
@@ -35,108 +38,160 @@ LUMP_NAMES = {
     62: "PHYSLEVEL", 63: "DISP_MULTIBLEND",
 }
 
+# Approximate per-record sizes for counting (enough for rough metrics)
+FACE_SIZE = 56        # dface_t (Source)
+BRUSH_SIZE = 12       # dbrush_t
+TEXINFO_SIZE = 72     # dtexinfo_t
+VERTEX_STRIDE = 48    # vertex_t (position+normal+uv+bones...) - approximate
+
 
 def human(n):
+    n = float(n)
     for unit in ("B", "KB", "MB", "GB", "TB"):
         if n < 1024:
-            return f"{n:.1f} {unit}" if unit != "B" else f"{n} B"
+            return f"{n:.1f} {unit}" if unit != "B" else f"{int(n)} B"
         n /= 1024.0
     return f"{n:.1f} PB"
 
 
 def main(path):
-    with open(path, "rb") as f:
-        data = f.read()
+    out = []
+    w = out.append
+    try:
+        with open(path, "rb") as f:
+            data = f.read()
+    except Exception as e:
+        w(f"ERROR: cannot open file: {e}")
+        print("\n".join(out))
+        return 1
 
     size = len(data)
-    print(f"# BSP analysis: {path}")
-    print(f"File size: {human(size)} ({size} bytes)")
-
+    w(f"# BSP analysis: {path}")
+    w(f"File size: {human(size)} ({size} bytes)")
     if size < 8:
-        print("ERROR: file too small to be a BSP")
+        w("ERROR: file too small to be a BSP")
+        print("\n".join(out))
         return 1
 
     magic = data[:4]
-    print(f"Magic: {magic!r}")
+    w(f"Magic: {magic!r}")
     if magic != b"VBSP":
-        print(f"WARNING: not a Source 'VBSP' file (got {magic!r}); "
-              f"stopping structured parse.")
+        w(f"WARNING: not a Source 'VBSP' file (got {magic!r}). Stopping structured parse.")
+        print("\n".join(out))
         return 0
 
     version = struct.unpack_from("<i", data, 4)[0]
-    print(f"Version: {version}")
+    w(f"Version: {version}")
 
-    # lumps start at offset 8, each lump_t is 16 bytes (ofs, len, ver, fourCC[4])
-    lump_count = (size - 8) // 16
-    lump_count = min(lump_count, 64)
-    print(f"\n## Lumps ({lump_count} parsed)")
-    total_lump_bytes = 0
-    entities_bytes = 0
-    lumps = []
+    lump_count = min((size - 8) // 16, 64)
+    lumps = {}
     for i in range(lump_count):
         base = 8 + i * 16
         ofs, ln, ver = struct.unpack_from("<iii", data, base)
         fourcc = data[base + 12:base + 16]
-        name = LUMP_NAMES.get(i, f"LUMP_{i}")
-        lumps.append((i, name, ofs, ln, ver, fourcc))
-        total_lump_bytes += ln
-        if i == 0:
-            entities_bytes = ln
+        lumps[i] = (ofs, ln, ver, fourcc)
 
-    # print top lumps by size
-    for i, name, ofs, ln, ver, fourcc in sorted(lumps, key=lambda x: -x[3])[:20]:
-        fc = fourcc if fourcc == b"\x00\x00\x00\x00" else fourcc
-        print(f"  {name:24s} len={human(ln):>10s} offset={ofs:>10d} ver={ver} fourCC={fc!r}")
+    w(f"\n## Lumps ({lump_count} parsed)")
+    total = sum(v[1] for v in lumps.values())
+    for i, name, ofs, ln, ver, fc in sorted(
+            ((i, LUMP_NAMES.get(i, f"LUMP_{i}"), *v) for i, v in lumps.items()),
+            key=lambda x: -x[3])[:20]:
+        w(f"  {name:22s} {human(ln):>9s}  offset={ofs:>9d}  ver={ver}")
+    w(f"Total bytes referenced by lumps: {human(total)}")
 
-    print(f"\nTotal bytes referenced by lumps: {human(total_lump_bytes)}")
+    def lump(i):
+        if i in lumps and lumps[i][1] > 0:
+            ofs, ln, _, _ = lumps[i]
+            return data[ofs:ofs + ln]
+        return b""
+
+    # ---- World bounds (MODELS lump, model 0 = worldspawn) ----
+    m = lump(14)
+    if len(m) >= 48:
+        mins = struct.unpack_from("<3f", m, 0)
+        maxs = struct.unpack_from("<3f", m, 12)
+        dim = [maxs[i] - mins[i] for i in range(3)]
+        w("\n## World bounds (from MODELS[0])")
+        w(f"  min = ({mins[0]:.1f}, {mins[1]:.1f}, {mins[2]:.1f})")
+        w(f"  max = ({maxs[0]:.1f}, {maxs[1]:.1f}, {maxs[2]:.1f})")
+        w(f"  dimensions ~ ({dim[0]:.0f} x {dim[1]:.0f} x {dim[2]:.0f}) units")
+
+    # ---- Geometry counts ----
+    faces = len(lump(7)) // FACE_SIZE
+    brushes = len(lump(18)) // BRUSH_SIZE
+    texinfo = len(lump(6)) // TEXINFO_SIZE
+    verts = len(lump(3)) // VERTEX_STRIDE
+    w("\n## Geometry metrics")
+    w(f"  faces       : {faces}")
+    w(f"  brushes     : {brushes}")
+    w(f"  texinfo     : {texinfo}")
+    w(f"  vertices    : {verts}")
+
+    # ---- Materials (TEXDATA_STRING_DATA) ----
+    tsd = lump(43)
+    mats = [s.decode("utf-8", "replace") for s in tsd.split(b"\x00") if s.strip()]
+    w(f"  materials   : {len(mats)} (unique texture strings)")
+    if mats:
+        ext = Counter(re.search(r"\.([a-zA-Z0-9]+)$", x).group(1).lower()
+                      for x in mats if re.search(r"\.[a-zA-Z0-9]+$", x))
+        w(f"    material extensions: {dict(ext)}")
 
     # ---- Entities ----
-    ent_lump = next((l for l in lumps if l[0] == 0), None)
-    if ent_lump and ent_lump[3] > 0:
-        ofs, ln = ent_lump[2], ent_lump[3]
-        ent_text = data[ofs:ofs + ln].decode("utf-8", errors="replace")
-        # entity blocks are delimited by { }
-        blocks = ent_text.count("{")
-        classes = Counter(re.findall(r'"classname"\s+"([^"]+)"', ent_text))
-        print(f"\n## Entities lump: {human(entities_bytes)}")
-        print(f"Entity blocks (approx): {blocks}")
-        print(f"Distinct classnames: {len(classes)}")
-        print("Top classnames:")
+    ent = lump(0)
+    if ent:
+        text = ent.decode("utf-8", "replace")
+        blocks = text.count("{")
+        classes = Counter(re.findall(r'"classname"\s+"([^"]+)"', text))
+        w(f"\n## Entities lump: {human(len(ent))}")
+        w(f"  entity blocks (approx) : {blocks}")
+        w(f"  distinct classnames    : {len(classes)}")
+        w("  Top classnames:")
         for cls, c in classes.most_common(40):
-            print(f"  {c:6d}  {cls}")
-        # worldspawn spawnflags / map info hints
-        m = re.search(r'"classname"\s+"worldspawn"(.*?)\}', ent_text, re.S)
-        if m:
-            ws = m.group(1)
-            for key in ("mapversion", "maxplayers", "skyname", "texscale",
-                        "detailvbsp", "comment", "gametitle", "samm", "weather"):
+            w(f"    {c:6d}  {cls}")
+        # categories
+        cat = Counter()
+        for cls in classes:
+            if cls.startswith("prop_"): cat["props"] += classes[cls]
+            elif cls.startswith("func_"): cat["func_*"] += classes[cls]
+            elif cls.startswith("trigger_"): cat["triggers"] += classes[cls]
+            elif "player" in cls or "spawn" in cls: cat["spawns"] += classes[cls]
+            elif cls.startswith("info_"): cat["info_*"] += classes[cls]
+            elif cls.startswith("env_"): cat["env_*"] += classes[cls]
+            elif cls.startswith("npc_"): cat["npcs"] += classes[cls]
+        if cat:
+            w("  Categories:")
+            for k, v in cat.most_common():
+                w(f"    {k:10s} {v}")
+        mw = re.search(r'"classname"\s+"worldspawn"(.*?)\}', text, re.S)
+        if mw:
+            ws = mw.group(1)
+            for key in ("mapversion", "maxplayers", "skyname", "comment",
+                        "gametitle", "samm"):
                 mm = re.search(rf'"{key}"\s+"([^"]*)"', ws)
                 if mm:
-                    print(f"  worldspawn.{key} = {mm.group(1)}")
+                    w(f"  worldspawn.{key} = {mm.group(1)}")
     else:
-        print("\nNo ENTITIES lump found.")
+        w("\nNo ENTITIES lump found.")
 
     # ---- PAKFILE (embedded assets) ----
-    pak = next((l for l in lumps if l[0] == 40), None)
-    if pak and pak[3] > 0:
-        ofs, ln = pak[2], pak[3]
-        pakdata = data[ofs:ofs + ln]
-        # zip local file headers start with b"PK\x03\x04"
-        names = re.findall(rb'PK\x03\x04.{22}?(?:.{2})?([ -~]{1,200}?\.(?:vmt|vtf|mdl|mdl|phy|wav|pcf|txt|lst|bsp|nav|ani|vtx|vvd|rag))(?=[\x00\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f\x20])', pakdata)
-        # simpler: list all printable paths with common extensions
-        names = re.findall(rb'[ -~]{2,200}\.(?:vmt|vtf|mdl|phy|wav|pcf|txt|lst|nav|vtx|vvd|rag|anim|smd)', pakdata)
+    pak = lump(40)
+    if pak:
+        names = re.findall(rb'[ -~]{2,200}\.(?:vmt|vtf|mdl|phy|wav|pcf|txt|lst|nav|vtx|vvd|rag|ani|smd|vvd)', pak)
         seen = []
         for n in names:
             s = n.decode("utf-8", "replace")
             if s not in seen:
                 seen.append(s)
-            if len(seen) >= 60:
+            if len(seen) >= 80:
                 break
-        print(f"\n## PAKFILE lump: {human(pak[3])} (embedded assets)")
-        print(f"Sample embedded file paths ({len(seen)} shown):")
+        w(f"\n## PAKFILE lump: {human(len(pak))} (embedded assets)")
+        w(f"  sample embedded paths ({len(seen)} shown):")
         for s in seen:
-            print(f"  {s}")
+            w(f"    {s}")
+    else:
+        w("\nNo PAKFILE lump found.")
 
+    print("\n".join(out))
     return 0
 
 
