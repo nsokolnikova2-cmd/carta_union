@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 *.bsp
 *.log
+
+# карта не в гит (30+ МБ)
+maps/*.vmf
+maps/*_pakfile/
+dist/

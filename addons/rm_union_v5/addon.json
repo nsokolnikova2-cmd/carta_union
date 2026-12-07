@@ -1,0 +1,10 @@
+{
+	"title": "RM Union V5 Enhancements",
+	"version": "1.0.0",
+	"type": "content",
+	"ignore": [
+		"*.psd",
+		"*.vcproj",
+		"*.svn*"
+	]
+}

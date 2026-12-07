@@ -1,0 +1,12 @@
+=== vmf_lint rp_rishi_moon_union_v5.vmf (после всех правок V5) ===
+FGD: /tmp/fgd/gmod.fgd — классов: 561
+== maps/rp_rishi_moon_union_v5.vmf: OK
+  WARN:  entity 'trigger_teleport' id=61373: материал 'STARWARS/DOOMGIVER/WALL9D' на триггере (обычно TOOLS/TOOLSTRIGGER)
+  WARN:  entity 'trigger_teleport' id=61397: материал 'STARWARS/DOOMGIVER/WALL9D' на триггере (обычно TOOLS/TOOLSTRIGGER)
+  WARN:  entity 'trigger_teleport' id=61706: материал 'TOOLS/TOOLSNODRAW' на триггере (обычно TOOLS/TOOLSTRIGGER)
+  WARN:  entity 'trigger_teleport' id=62910: материал 'TOOLS/TOOLSNODRAW' на триггере (обычно TOOLS/TOOLSTRIGGER)
+  info:  solids(world)=2032 entities=9032 connections=838
+
+=== snow volumes ===
+объёмов func_precipitation добавлено: 211
+пример: [-9132, -7196, 4491, -8108, -6172, 8491]
