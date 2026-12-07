@@ -1,0 +1,9 @@
+{
+	"title": "Carta Union Demo",
+	"type": "gamemode",
+	"tags": ["fun", "roleplay"],
+	"ignore": [
+		"*.psd",
+		".git/*"
+	]
+}

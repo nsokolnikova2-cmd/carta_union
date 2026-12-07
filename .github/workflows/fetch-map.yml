@@ -1,0 +1,58 @@
+name: fetch-map
+
+on:
+  push:
+    paths:
+      - '.github/workflows/fetch-map.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download from Google Drive
+        run: |
+          set -euo pipefail
+          curl -fL --retry 5 --retry-delay 3 --connect-timeout 30 \
+            -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' \
+            -o map.bsp \
+            'https://drive.usercontent.google.com/download?id=1mhbr9l_dOL7zLTwsDf2XSqKCxpew1Jne&export=download&confirm=t'
+          SIZE=$(stat -c%s map.bsp)
+          MAGIC=$(head -c4 map.bsp || true)
+          echo "Downloaded size=$SIZE magic=$MAGIC"
+          if [ "$MAGIC" != "VBSP" ]; then
+            echo "::error::Not a BSP (magic='$MAGIC')"
+            head -c 500 map.bsp || true
+            exit 1
+          fi
+          if [ "$SIZE" -lt 100000000 ]; then
+            echo "::error::File too small: $SIZE"
+            exit 1
+          fi
+
+      - name: Split into parts under 90MB
+        run: |
+          set -euo pipefail
+          rm -rf parts
+          mkdir -p parts
+          split -b 90m -d -a 2 map.bsp parts/rishi.part
+          ls -la parts/
+
+      - name: Commit and push parts
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add parts/
+          if git diff --cached --quiet; then
+            echo 'Parts already committed, nothing to do'
+          else
+            git commit -m 'map: add rp_rishi_moon_union_v5.bsp parts'
+            git push
+          fi

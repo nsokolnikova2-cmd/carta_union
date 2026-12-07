@@ -1,0 +1,1256 @@
+versioninfo
+{
+	editorversion "400"
+	editorbuild "10247"
+	mapversion "1"
+	formatversion "100"
+	prefab "0"
+}
+visgroups
+{
+}
+viewsettings
+{
+	bSnapToGrid "1"
+	bShowGrid "1"
+	bShowLogicalGrid "0"
+	nGridSpacing "64"
+	bShow3DGrid "0"
+}
+world
+{
+	id "1"
+	mapversion "1"
+	classname "worldspawn"
+	detailmaterial "detail/detailsprites"
+	detailvbsp "detail.vbsp"
+	maxpropscreenwidth "-1"
+	skyname "sky_day01_01"
+	solid
+	{
+		id "2"
+		side
+		{
+			id "3"
+			plane "(528 -16 -16) (528 528 0) (528 528 -16)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "4"
+			plane "(-16 -16 -16) (-16 528 -16) (-16 528 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "5"
+			plane "(-16 528 -16) (528 528 -16) (528 528 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "6"
+			plane "(-16 -16 -16) (528 -16 0) (528 -16 -16)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "7"
+			plane "(-16 -16 0) (528 528 0) (528 -16 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "8"
+			plane "(-16 -16 -16) (528 -16 -16) (528 528 -16)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		editor
+		{
+			color "220 220 220"
+			visgroupshown "1"
+			visgroupautoshown "1"
+		}
+	}
+	solid
+	{
+		id "9"
+		side
+		{
+			id "10"
+			plane "(528 -16 256) (528 528 272) (528 528 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "11"
+			plane "(-16 -16 256) (-16 528 256) (-16 528 272)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "12"
+			plane "(-16 528 256) (528 528 256) (528 528 272)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "13"
+			plane "(-16 -16 256) (528 -16 272) (528 -16 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "14"
+			plane "(-16 -16 272) (528 528 272) (528 -16 272)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "15"
+			plane "(-16 -16 256) (528 -16 256) (528 528 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		editor
+		{
+			color "220 220 220"
+			visgroupshown "1"
+			visgroupautoshown "1"
+		}
+	}
+	solid
+	{
+		id "16"
+		side
+		{
+			id "17"
+			plane "(528 -16 0) (528 0 256) (528 0 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "18"
+			plane "(-16 -16 0) (-16 0 0) (-16 0 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "19"
+			plane "(-16 0 0) (528 0 0) (528 0 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "20"
+			plane "(-16 -16 0) (528 -16 256) (528 -16 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "21"
+			plane "(-16 -16 256) (528 0 256) (528 -16 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "22"
+			plane "(-16 -16 0) (528 -16 0) (528 0 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		editor
+		{
+			color "220 220 220"
+			visgroupshown "1"
+			visgroupautoshown "1"
+		}
+	}
+	solid
+	{
+		id "23"
+		side
+		{
+			id "24"
+			plane "(528 512 0) (528 528 256) (528 528 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "25"
+			plane "(-16 512 0) (-16 528 0) (-16 528 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "26"
+			plane "(-16 528 0) (528 528 0) (528 528 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "27"
+			plane "(-16 512 0) (528 512 256) (528 512 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "28"
+			plane "(-16 512 256) (528 528 256) (528 512 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "29"
+			plane "(-16 512 0) (528 512 0) (528 528 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		editor
+		{
+			color "220 220 220"
+			visgroupshown "1"
+			visgroupautoshown "1"
+		}
+	}
+	solid
+	{
+		id "30"
+		side
+		{
+			id "31"
+			plane "(0 0 0) (0 512 256) (0 512 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "32"
+			plane "(-16 0 0) (-16 512 0) (-16 512 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "33"
+			plane "(-16 512 0) (0 512 0) (0 512 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "34"
+			plane "(-16 0 0) (0 0 256) (0 0 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "35"
+			plane "(-16 0 256) (0 512 256) (0 0 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "36"
+			plane "(-16 0 0) (0 0 0) (0 512 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		editor
+		{
+			color "220 220 220"
+			visgroupshown "1"
+			visgroupautoshown "1"
+		}
+	}
+	solid
+	{
+		id "37"
+		side
+		{
+			id "38"
+			plane "(528 0 0) (528 512 256) (528 512 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "39"
+			plane "(512 0 0) (512 512 0) (512 512 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "40"
+			plane "(512 512 0) (528 512 0) (528 512 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "41"
+			plane "(512 0 0) (528 0 256) (528 0 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "42"
+			plane "(512 0 256) (528 512 256) (528 0 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "43"
+			plane "(512 0 0) (528 0 0) (528 512 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		editor
+		{
+			color "220 220 220"
+			visgroupshown "1"
+			visgroupautoshown "1"
+		}
+	}
+	solid
+	{
+		id "44"
+		side
+		{
+			id "45"
+			plane "(208 256 0) (208 272 256) (208 272 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "46"
+			plane "(0 256 0) (0 272 0) (0 272 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "47"
+			plane "(0 272 0) (208 272 0) (208 272 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "48"
+			plane "(0 256 0) (208 256 256) (208 256 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "49"
+			plane "(0 256 256) (208 272 256) (208 256 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "50"
+			plane "(0 256 0) (208 256 0) (208 272 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		editor
+		{
+			color "220 220 220"
+			visgroupshown "1"
+			visgroupautoshown "1"
+		}
+	}
+	solid
+	{
+		id "51"
+		side
+		{
+			id "52"
+			plane "(304 256 128) (304 272 256) (304 272 128)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "53"
+			plane "(208 256 128) (208 272 128) (208 272 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "54"
+			plane "(208 272 128) (304 272 128) (304 272 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "55"
+			plane "(208 256 128) (304 256 256) (304 256 128)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "56"
+			plane "(208 256 256) (304 272 256) (304 256 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "57"
+			plane "(208 256 128) (304 256 128) (304 272 128)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		editor
+		{
+			color "220 220 220"
+			visgroupshown "1"
+			visgroupautoshown "1"
+		}
+	}
+	solid
+	{
+		id "58"
+		side
+		{
+			id "59"
+			plane "(408 264 0) (408 272 128) (408 272 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "60"
+			plane "(304 264 0) (304 272 0) (304 272 128)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "61"
+			plane "(304 272 0) (408 272 0) (408 272 128)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "62"
+			plane "(304 264 0) (408 264 128) (408 264 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "63"
+			plane "(304 264 128) (408 272 128) (408 264 128)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "64"
+			plane "(304 264 0) (408 264 0) (408 272 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		editor
+		{
+			color "220 220 220"
+			visgroupshown "1"
+			visgroupautoshown "1"
+		}
+	}
+	solid
+	{
+		id "65"
+		side
+		{
+			id "66"
+			plane "(408 256 128) (408 272 256) (408 272 128)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "67"
+			plane "(304 256 128) (304 272 128) (304 272 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "68"
+			plane "(304 272 128) (408 272 128) (408 272 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "69"
+			plane "(304 256 128) (408 256 256) (408 256 128)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "70"
+			plane "(304 256 256) (408 272 256) (408 256 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "71"
+			plane "(304 256 128) (408 256 128) (408 272 128)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		editor
+		{
+			color "220 220 220"
+			visgroupshown "1"
+			visgroupautoshown "1"
+		}
+	}
+	solid
+	{
+		id "72"
+		side
+		{
+			id "73"
+			plane "(512 256 0) (512 272 256) (512 272 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "74"
+			plane "(408 256 0) (408 272 0) (408 272 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "75"
+			plane "(408 272 0) (512 272 0) (512 272 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "76"
+			plane "(408 256 0) (512 256 256) (512 256 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "77"
+			plane "(408 256 256) (512 272 256) (512 256 256)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "78"
+			plane "(408 256 0) (512 256 0) (512 272 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		editor
+		{
+			color "220 220 220"
+			visgroupshown "1"
+			visgroupautoshown "1"
+		}
+	}
+}
+cameras
+{
+	activecamera "-1"
+}
+cordon
+{
+	mins "(-1024 -1024 -1024)"
+	maxs "(1024 1024 1024)"
+	active "0"
+}
+entity
+{
+	id "79"
+	classname "func_door"
+	targetname "door1"
+	spawnflags "0"
+	speed "100"
+	wait "4"
+	lip "0"
+	movedir "0 0 0"
+	origin "256 260 64"
+	connections
+	{
+		OnFullyClosed "luarun1,RunCode,,0,-1"
+	}
+	solid
+	{
+		id "80"
+		side
+		{
+			id "81"
+			plane "(304 256 0) (304 264 128) (304 264 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "82"
+			plane "(208 256 0) (208 264 0) (208 264 128)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "83"
+			plane "(208 264 0) (304 264 0) (304 264 128)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "84"
+			plane "(208 256 0) (304 256 128) (304 256 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "85"
+			plane "(208 256 128) (304 264 128) (304 256 128)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "86"
+			plane "(208 256 0) (304 256 0) (304 264 0)"
+			material "DEV/DEV_MEASUREGENERIC01"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		editor
+		{
+			color "220 220 220"
+			visgroupshown "1"
+			visgroupautoshown "1"
+		}
+	}
+	editor
+	{
+		color "220 30 220"
+		visgroupshown "1"
+		visgroupautoshown "1"
+		logicalpos "[0 0]"
+	}
+}
+entity
+{
+	id "87"
+	classname "func_button"
+	targetname "btn1"
+	spawnflags "1025"
+	movedir "0 90 0"
+	speed "5"
+	wait "1"
+	origin "176 252 80"
+	connections
+	{
+		OnPressed "door1,Open,,0,-1"
+		OnPressed "luarun1,RunCode,,0.2,-1"
+	}
+	solid
+	{
+		id "88"
+		side
+		{
+			id "89"
+			plane "(192 248 64) (192 256 96) (192 256 64)"
+			material "brick/brickwall001a"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "90"
+			plane "(160 248 64) (160 256 64) (160 256 96)"
+			material "brick/brickwall001a"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "91"
+			plane "(160 256 64) (192 256 64) (192 256 96)"
+			material "brick/brickwall001a"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "92"
+			plane "(160 248 64) (192 248 96) (192 248 64)"
+			material "brick/brickwall001a"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "93"
+			plane "(160 248 96) (192 256 96) (192 248 96)"
+			material "brick/brickwall001a"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "94"
+			plane "(160 248 64) (192 248 64) (192 256 64)"
+			material "brick/brickwall001a"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		editor
+		{
+			color "220 220 220"
+			visgroupshown "1"
+			visgroupautoshown "1"
+		}
+	}
+	editor
+	{
+		color "30 180 30"
+		visgroupshown "1"
+		visgroupautoshown "1"
+		logicalpos "[0 0]"
+	}
+}
+entity
+{
+	id "95"
+	classname "trigger_multiple"
+	targetname "trig1"
+	spawnflags "1"
+	StartDisabled "0"
+	wait "1"
+	origin "256 264 48"
+	connections
+	{
+		OnStartTouch "relay1,Trigger,,0,-1"
+	}
+	solid
+	{
+		id "96"
+		side
+		{
+			id "97"
+			plane "(316 240 0) (316 288 96) (316 288 0)"
+			material "TOOLS/TOOLSTRIGGER"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "98"
+			plane "(196 240 0) (196 288 0) (196 288 96)"
+			material "TOOLS/TOOLSTRIGGER"
+			uaxis "[0 1 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "99"
+			plane "(196 288 0) (316 288 0) (316 288 96)"
+			material "TOOLS/TOOLSTRIGGER"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "100"
+			plane "(196 240 0) (316 240 96) (316 240 0)"
+			material "TOOLS/TOOLSTRIGGER"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 0 -1 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "101"
+			plane "(196 240 96) (316 288 96) (316 240 96)"
+			material "TOOLS/TOOLSTRIGGER"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		side
+		{
+			id "102"
+			plane "(196 240 0) (316 240 0) (316 288 0)"
+			material "TOOLS/TOOLSTRIGGER"
+			uaxis "[1 0 0 0] 0.25"
+			vaxis "[0 -1 0 0] 0.25"
+			rotation "0"
+			lightmapscale "16"
+			smoothing_groups "0"
+		}
+		editor
+		{
+			color "220 220 220"
+			visgroupshown "1"
+			visgroupautoshown "1"
+		}
+	}
+	editor
+	{
+		color "0 160 255"
+		visgroupshown "1"
+		visgroupautoshown "1"
+		logicalpos "[0 0]"
+	}
+}
+entity
+{
+	id "103"
+	classname "logic_relay"
+	targetname "relay1"
+	origin "448 64 128"
+	connections
+	{
+		OnTrigger "light1,TurnOff,,0,-1"
+		OnTrigger "light1,TurnOn,,2,-1"
+		OnTrigger "shake1,StartShake,,0,-1"
+	}
+	editor
+	{
+		color "255 128 0"
+		visgroupshown "1"
+		visgroupautoshown "1"
+		logicalpos "[0 0]"
+	}
+}
+entity
+{
+	id "104"
+	classname "light"
+	targetname "light1"
+	_light "255 255 255 200"
+	_lightHDR "-1 -1 -1 1"
+	_lightscaleHDR "1"
+	_quadratic_attn "1"
+	style "0"
+	origin "256 128 200"
+	editor
+	{
+		color "255 255 0"
+		visgroupshown "1"
+		visgroupautoshown "1"
+		logicalpos "[0 0]"
+	}
+}
+entity
+{
+	id "105"
+	classname "env_shake"
+	targetname "shake1"
+	amplitude "4"
+	radius "500"
+	duration "1"
+	frequency "2.5"
+	origin "400 128 64"
+	editor
+	{
+		color "255 0 0"
+		visgroupshown "1"
+		visgroupautoshown "1"
+		logicalpos "[0 0]"
+	}
+}
+entity
+{
+	id "106"
+	classname "lua_run"
+	targetname "luarun1"
+	Code "print(\"[demo_map] lua_run fired at \" .. CurTime())"
+	origin "128 128 128"
+	editor
+	{
+		color "0 255 128"
+		visgroupshown "1"
+		visgroupautoshown "1"
+		logicalpos "[0 0]"
+	}
+}
+entity
+{
+	id "107"
+	classname "info_player_start"
+	angles "0 90 0"
+	origin "128 64 1"
+	editor
+	{
+		color "0 255 0"
+		visgroupshown "1"
+		visgroupautoshown "1"
+		logicalpos "[0 0]"
+	}
+}
