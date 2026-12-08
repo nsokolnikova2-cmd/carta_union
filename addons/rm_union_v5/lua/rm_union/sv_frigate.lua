@@ -48,7 +48,7 @@ local function spawnFrigate()
 	end
 
 	-- звук захода (если есть в контенте)
-	RMU.PlaySound(e, {
+	RMU.PlaySound(e, RMU.Config.Sounds.frigate or {
 		"ambient/machines/engine1.wav",
 		"ambient/machines/engine2.wav",
 		"ambient/ambience/ambience2.wav",
@@ -122,6 +122,7 @@ function RMU.LaunchFrigate(ply)
 			return
 		end
 		st.phase = "hold"
+		RMU.PlaySound(e, RMU.Config.Sounds.frigateHorn, 95, 100, 1)  -- гудок при прилёте
 		RMU.Log("Фрегат: висение у Акламатора")
 		timer.Create("RMU_FrigateHold", cfg.HoldTime, 1, function()
 			if not IsValid(e) then

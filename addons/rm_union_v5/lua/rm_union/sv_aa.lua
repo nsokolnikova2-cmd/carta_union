@@ -170,8 +170,9 @@ local function fire()
 	aimTurrets(target)
 	timer.Simple(4, resetTurrets)
 
-	-- звук пуска (file-checked)
+	-- звук пуска (конфиг Sounds + file-checked фолбэк)
 	RMU.PlaySound(aa.gun and aa.gun.base or nil,
+		RMU.Config.Sounds.rocketFire or
 		{ "weapons/rocket_fire1.wav", "weapons/rpg/rocket_fire1.wav", "weapons/missile_fire1.wav" }, 90)
 
 	aa.reloadEnd = CurTime() + cfg.ReloadTime
@@ -230,6 +231,8 @@ function ROCKET:Think()
 				ex:Fire("Explode", "", 0)
 				timer.Simple(0.5, function() if IsValid(ex) then ex:Remove() end end)
 			end
+			-- звук взрыва из конфига (env_explosion со своим звуком может молчать в контенте)
+			RMU.PlaySound(nil, RMU.Config.Sounds.explosion, 100, 100, 1)
 			RMU.Log(string.format("ПВО: попадание по %s (%.0f %.0f %.0f)",
 				tgt:GetClass(), tgt:GetPos().x, tgt:GetPos().y, tgt:GetPos().z))
 			self:Remove()

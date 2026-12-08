@@ -27,6 +27,7 @@ local function shieldOff(s, reason)
 	if not s.active then return end
 	s.active = false
 	setShieldVisual(s, false)
+	if s.snd then s.snd:Stop() s.snd = nil end  -- гул генератора стоп
 	RMU.Log(string.format("Щит %s: ВЫКЛ (%s)", s.name, reason or "?"))
 end
 
@@ -90,6 +91,14 @@ RMU.RegisterSetup("shields", function()
 		if IsValid(gen) then
 			s.gen = gen
 			gen.RMUShieldGen = s.name
+			-- гул генератора, пока щит активен
+			if s.active then
+				local hum = RMU.FirstSound(RMU.Config.Sounds.genHum or {})
+				if hum then
+					s.snd = CreateSound(gen, hum)
+					if s.snd then s.snd:Play() end
+				end
+			end
 		end
 
 		setShieldVisual(s, s.active)

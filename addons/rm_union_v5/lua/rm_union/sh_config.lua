@@ -160,6 +160,48 @@ RMU.Config = {
 	},
 
 	-- ============================================================
+	-- Звуки: списки-кандидаты, играет первый существующий в контенте
+	-- (пак карты + базовый GMod); нет файла → работает молча
+	-- ============================================================
+	Sounds = {
+		rocketFire = {
+			"weapons/rpg/rocket_fire1.wav",
+			"weapons/rocket_fire1.wav",
+			"weapons/missile_fire1.wav",
+			"ambient/energy/rocket1.wav",
+		},
+		explosion = {
+			"ambient/explode1.wav",
+			"ambient/explode2.wav",
+			"weapons/explode1.wav",
+			"weapons/explode3.wav",
+			"ambient/explosions/explosion1.wav",
+			"ambient/explosions/explosion2.wav",
+		},
+		craneMotor = {
+			"plats/elevator_move_loop1.wav",          -- пак карты
+			"ambient/machines/floodgate_stop1.wav",   -- пак карты
+			"doors/door_metal_gate_move1.wav",        -- пак карты
+		},
+		panel = { "buttons/button10.wav" },           -- пак карты
+		frigate = {
+			"ambient/atmosphere/cargo_hold2.wav",     -- пак карты (гул трюма)
+			"ambient/machines/engine1.wav",
+			"ambient/machines/engine2.wav",
+			"ambient/ambience/ambience2.wav",
+		},
+		frigateHorn = {
+			"mysounds/starwars/door_huge_start.mp3",  -- пак карты (глубокий гудок)
+			"ambient/alarms/klaxon1.wav",
+			"ambient/alarms/combine_alarm_loop1.wav",
+		},
+		genHum = {
+			"ambient/energy/force_field_loop1.wav",
+			"ambient/energy/zap1.wav",
+		},
+	},
+
+	-- ============================================================
 	-- 6. Телепорты: валидация назначений, логи
 	-- ============================================================
 	Teleports = {

@@ -148,6 +148,12 @@ local function startControl(ply, idx)
 		end
 		if moved then
 			c.magnet:SetPos(mp)
+			-- звук мотора (раз в 0.9 с, пока магнит едет)
+			c.soundNext = c.soundNext or 0
+			if CurTime() >= c.soundNext then
+				c.soundNext = CurTime() + 0.9
+				RMU.PlaySound(c.magnet, RMU.Config.Sounds.craneMotor, 65, 100, 0.5)
+			end
 		end
 
 		-- груз едет за магнитом
@@ -246,8 +252,45 @@ RMU.RegisterSetup("cranes", function()
 			ctrl = nil, carried = nil, offset = nil, carryStart = nil,
 		}
 
-		RMU.Log(string.format("Кран %d '%s' @ %.0f %.0f %.0f | панель %s",
-			i, cc.name, cc.pos.x, cc.pos.y, cc.pos.z, IsValid(panel) and "OK" or "НЕ НАЙДЕНА"))
+		-- кабель/трос: мачта-балка -> магнит (move_rope Type 2 = жёсткий)
+		local okRope = pcall(function()
+			local top = cc.pos + fwd * 1000 + Vector(0, 0, 1250)
+			local function makeKf(name, pos)
+				local kf = ents.Create("keyframe_rope")
+				kf:SetPos(pos)
+				kf:SetKeyValue("targetname", name)
+				kf:SetKeyValue("Width", "6")
+				kf:SetKeyValue("TextureScale", "0.4")
+				kf:SetKeyValue("Slack", "0")
+				kf:SetKeyValue("Subdiv", "4")
+				kf:SetKeyValue("RopeMaterial", "cable/cable2")
+				kf:Spawn()
+				kf.RMUCranePart = true
+				return kf
+			end
+			local kfA = makeKf("rmu_crane" .. i .. "_ropeA", top)
+			local kfB = makeKf("rmu_crane" .. i .. "_ropeB", magnet:GetPos())
+			kfB:SetParent(magnet)
+
+			local rope = ents.Create("move_rope")
+			rope:SetPos(top)
+			rope:SetKeyValue("targetname", "rmu_crane" .. i .. "_ropeline")
+			rope:SetKeyValue("Keyframe1", "rmu_crane" .. i .. "_ropeA")
+			rope:SetKeyValue("Keyframe2", "rmu_crane" .. i .. "_ropeB")
+			rope:SetKeyValue("Slack", "0")
+			rope:SetKeyValue("Type", "2")
+			rope:SetKeyValue("Width", "6")
+			rope:SetKeyValue("TextureScale", "0.4")
+			rope:SetKeyValue("Subdiv", "4")
+			rope:SetKeyValue("PositionInterpolator", "2")
+			rope:SetKeyValue("RopeMaterial", "cable/cable2")
+			rope:Spawn()
+			rope.RMUCranePart = true
+			RMU.Cranes[i].rope, RMU.Cranes[i].ropeA, RMU.Cranes[i].ropeB = rope, kfA, kfB
+		end)
+		RMU.Log(string.format("Кран %d '%s' @ %.0f %.0f %.0f | панель %s | кабель %s",
+			i, cc.name, cc.pos.x, cc.pos.y, cc.pos.z,
+			IsValid(panel) and "OK" or "НЕ НАЙДЕНА", okRope and "OK" or "НЕ СОЗДАН"))
 	end
 
 	-- чистка при отключении игрока
