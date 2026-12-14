@@ -20,8 +20,10 @@ jobs:
       - name: Download public shared file from Google Drive
         run: |
           set -euo pipefail
-          python -m pip install --disable-pip-version-check gdown
-          gdown --fuzzy "https://drive.google.com/file/d/${DRIVE_FILE_ID}/view?usp=sharing" -O source-file
+          curl -fL --retry 5 --retry-delay 3 --connect-timeout 30 \\
+            -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' \\
+            -o source-file \\
+            "https://drive.usercontent.google.com/download?id=${DRIVE_FILE_ID}&export=download&confirm=t"
           test -s source-file
           echo "Downloaded $(stat -c%s source-file) bytes"
           file source-file
