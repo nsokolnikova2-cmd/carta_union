@@ -1,0 +1,45 @@
+name: Fetch shared Google Drive file
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fetch-drive-file.yml'
+
+permissions:
+  contents: read
+
+env:
+  DRIVE_FILE_ID: 1D2wG0cWkMlHwV7jsd6ZbxjItl6LxZUKr
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Download public shared file from Google Drive
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check gdown
+          gdown --fuzzy "https://drive.google.com/file/d/${DRIVE_FILE_ID}/view?usp=sharing" -O source-file
+          test -s source-file
+          echo "Downloaded $(stat -c%s source-file) bytes"
+          file source-file
+          sha256sum source-file
+
+      - name: Split into GitHub artifact-sized chunks
+        run: |
+          set -euo pipefail
+          mkdir -p download-parts
+          split -b 90m -d -a 3 source-file download-parts/part-
+          sha256sum source-file | awk '{print $1 "  source-file"}' > download-parts/SHA256SUMS
+          ls -lh download-parts
+
+      - name: Upload chunks as a downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: google-drive-file-parts
+          path: download-parts/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
