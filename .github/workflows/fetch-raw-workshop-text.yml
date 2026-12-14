@@ -1,0 +1,82 @@
+name: Inspect Republic at War Workshop text files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-text:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout current branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+
+      - name: Free runner disk space
+        run: |
+          set -euxo pipefail
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/share/swift
+          sudo apt-get update
+          sudo apt-get install -y lib32gcc-s1 lib32stdc++6 curl tar gzip zip
+          df -h /
+
+      - name: Download the public Workshop item anonymously
+        env:
+          WORK_DIR: ${{ runner.temp }}/raw-workshop
+        run: |
+          set -euxo pipefail
+          mkdir -p "$WORK_DIR/steamcmd" "$WORK_DIR/install"
+          cd "$WORK_DIR/steamcmd"
+          curl -fL --retry 5 --retry-delay 3 \
+            -o steamcmd_linux.tar.gz \
+            https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz
+          tar -xzf steamcmd_linux.tar.gz
+          chmod +x steamcmd.sh
+          ./steamcmd.sh \
+            +force_install_dir "$WORK_DIR/install" \
+            +login anonymous \
+            +workshop_download_item 32470 1129810972 validate \
+            +quit
+          find "$WORK_DIR/install/steamapps/workshop/content/32470/1129810972" -maxdepth 3 -type f | head -200
+          df -h /
+
+      - name: Package only text resources and build metadata
+        env:
+          WORK_DIR: ${{ runner.temp }}/raw-workshop
+        run: |
+          set -euo pipefail
+          ITEM="$WORK_DIR/install/steamapps/workshop/content/32470/1129810972"
+          test -d "$ITEM"
+          TEXT_DIR=$(find "$ITEM" -type d -ipath '*/Data/Text' -print -quit)
+          if [ -z "$TEXT_DIR" ]; then
+            echo '::error::No Data/Text directory was found in the downloaded Workshop item.'
+            find "$ITEM" -maxdepth 4 -type d -print | head -300
+            exit 1
+          fi
+          mkdir -p workshop-text/source
+          cp -a "$TEXT_DIR" workshop-text/source/Data-Text
+          find "$ITEM" -maxdepth 3 -type f \( -iname '*version*' -o -iname '*readme*' -o -iname '*.xml' -o -iname '*.manifest' \) \
+            -print -exec cp --parents '{}' workshop-text/source/ \;
+          find workshop-text/source -type f -printf '%P\t%s bytes\n' | sort > workshop-text/CONTENTS.txt
+          (cd workshop-text && zip -qr "$WORK_DIR/raW-1129810972-Data-Text.zip" source CONTENTS.txt)
+          cp "$WORK_DIR/raW-1129810972-Data-Text.zip" workshop-text/
+          sha256sum workshop-text/raW-1129810972-Data-Text.zip > workshop-text/SHA256SUMS
+          ls -lh workshop-text/raW-1129810972-Data-Text.zip
+          cat workshop-text/CONTENTS.txt | head -300
+
+      - name: Commit text-only source package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add workshop-text/
+          git commit -m 'Add Republic at War Workshop text resources'
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
