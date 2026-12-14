@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  DRIVE_FILE_ID: 1CgPuoCwv-6_1dRPXr2puS7tLPw0m_W6U
+  DRIVE_FILE_ID: 1D2wG0cWkMlHwV7jsd6ZbxjItl6LxZUKr
 
 jobs:
   fetch:
@@ -38,6 +38,7 @@ jobs:
       - name: Split into GitHub artifact-sized chunks
         run: |
           set -euo pipefail
+          rm -rf download-parts
           mkdir -p download-parts
           split -b 90m -d -a 3 source-file download-parts/part-
           sha256sum source-file | awk '{print $1 "  source-file"}' > download-parts/SHA256SUMS
