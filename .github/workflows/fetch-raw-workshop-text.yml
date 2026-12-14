@@ -45,9 +45,27 @@ jobs:
             +force_install_dir "$WORK_DIR/install" \
             +login anonymous \
             +workshop_download_item 32470 1129810972 validate \
-            +quit
+            +quit 2>&1 | tee "$WORK_DIR/steamcmd.log"
           find "$WORK_DIR/install/steamapps/workshop/content/32470/1129810972" -maxdepth 3 -type f | head -200
           df -h /
+
+      - name: Preserve SteamCMD failure diagnostics
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORK_DIR: ${{ runner.temp }}/raw-workshop
+        run: |
+          set -euo pipefail
+          mkdir -p workshop-diagnostics
+          if [ -f "$WORK_DIR/steamcmd.log" ]; then
+            cp "$WORK_DIR/steamcmd.log" workshop-diagnostics/steamcmd.log
+          fi
+          df -h / > workshop-diagnostics/disk.txt || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add workshop-diagnostics/
+          git commit -m 'Record Workshop download diagnostics' || exit 0
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
 
       - name: Package only text resources and build metadata
         env:
