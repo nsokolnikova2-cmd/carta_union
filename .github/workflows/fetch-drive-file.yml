@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  DRIVE_FILE_ID: 1D2wG0cWkMlHwV7jsd6ZbxjItl6LxZUKr
+  DRIVE_FILE_ID: 1CgPuoCwv-6_1dRPXr2puS7tLPw0m_W6U
 
 jobs:
   fetch:
