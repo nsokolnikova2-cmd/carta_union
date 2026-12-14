@@ -2,6 +2,9 @@ name: Inspect Republic at War Workshop text files
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fetch-raw-workshop-text.yml'
 
 permissions:
   contents: write
